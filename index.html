@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venkata Gummidi</title>
+<meta name="description" content="I&rsquo;m a Computer Science student at Purdue. I finetune ML models and build backends for applications. I&rsquo;m currently interested in Robotics and LLM inference.">
+<meta property="og:title" content="Venkata Gummidi">
+<meta property="og:description" content="I&rsquo;m a Computer Science student at Purdue. I finetune ML models and build backends for applications. I&rsquo;m currently interested in Robotics and LLM inference.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venkuzz.github.io/">
+<meta name="theme-color" content="#1450b8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="scene.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <nav aria-label="Sections">
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="motion" type="button" hidden>Pause motion</button>
+</header>
+
+<main id="main">
+  <div class="sky">
+    <section class="hero" aria-labelledby="name">
+      <i class="cloud c1" data-shape="cloud" data-seed="1" data-depth="0.25"></i>
+      <i class="cloud c2" data-shape="cloud" data-seed="5" data-depth="0.35"></i>
+      <i class="cloud c3" data-shape="cloud" data-seed="9" data-depth="0.3"></i>
+      <i class="cloud c4" data-shape="cloud" data-seed="4" data-depth="0.2"></i>
+      <i class="cloud c5" data-shape="cloud" data-seed="11" data-depth="0.22"></i>
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="name">Venkata Gummidi</h1>
+          <p class="bio">I&rsquo;m a Computer Science student at Purdue. I finetune ML models and build backends for applications. I&rsquo;m currently interested in Robotics and LLM inference.</p>
+          <p class="links">
+            <a href="https://github.com/venkuzz">GitHub</a>
+            <a href="https://linkedin.com/in/venkata-sai-gummidi">LinkedIn</a>
+          </p>
+          <h2 class="skills-h">Skills</h2>
+          <dl class="skills">
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C++</dd></div>
+            <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, NumPy</dd></div>
+            <div><dt>Robotics</dt><dd>Teleoperation, imitation learning, reinforcement learning</dd></div>
+            <div><dt>Backend and data</dt><dd>Node.js, Express, PostgreSQL, Supabase</dd></div>
+          </dl>
+        </div>
+      </div>
+      <i class="cloud c6" data-shape="cloud" data-seed="13" data-depth="-0.08"></i>
+      <i class="cloud c7" data-shape="cloud" data-seed="3" data-depth="-0.1"></i>
+      <i class="cloud c8" data-shape="cloud" data-seed="8" data-depth="-0.12"></i>
+      <i class="bird b1" data-shape="bird" data-seed="1"></i>
+      <i class="bird b2" data-shape="bird" data-seed="2"></i>
+      <i class="bird b3" data-shape="bird" data-seed="3"></i>
+    </section>
+  </div>
+
+  <div class="deck">
+    <i class="cloud d1" data-shape="cloud" data-seed="2" data-depth="0.1"></i>
+    <i class="cloud d2" data-shape="cloud" data-seed="6" data-depth="0.1"></i>
+    <i class="cloud d3" data-shape="cloud" data-seed="11" data-depth="0.04"></i>
+    <i class="cloud d4" data-shape="cloud" data-seed="4" data-depth="0.04"></i>
+    <i class="cloud d5" data-shape="cloud" data-seed="8" data-depth="0"></i>
+    <i class="cloud d6" data-shape="cloud" data-seed="15" data-depth="-0.05"></i>
+    <i class="cloud d7" data-shape="cloud" data-seed="7" data-depth="-0.05"></i>
+    <i class="cloud d8" data-shape="cloud" data-seed="10" data-depth="0"></i>
+    <i class="cloud d9" data-shape="cloud" data-seed="12" data-depth="-0.03"></i>
+    <i class="cloud d10" data-shape="cloud" data-seed="16" data-depth="0"></i>
+    <i class="cloud d11" data-shape="cloud" data-seed="5" data-depth="-0.03"></i>
+    <i class="bird b4" data-shape="bird" data-seed="4"></i>
+    <i class="bird b5" data-shape="bird" data-seed="5"></i>
+    <i class="bird b6" data-shape="bird" data-seed="6"></i>
+    <i class="cloud d12" data-shape="cloud" data-seed="14" data-depth="0"></i>
+    <div class="wrap">
+      <div class="on-sky">
+        <section class="publications" id="publications" aria-labelledby="publications-h">
+          <h2 id="publications-h">Publications</h2>
+          <ul class="jobs">
+            <li>
+              <p class="when">ICLR <time datetime="2025">2025</time></p>
+              <div>
+                <h3>Efficient Transformers via MPO-Based Low-Rank Factorization and Pruning</h3>
+                <p class="org">Poster, Workshop on Sparsity in LLMs</p>
+                <p>Sam Mikhak, <b>Venkata Sai Gummidi</b>, Praneeth Medepalli, Kevin Zhu</p>
+                <p>We compress transformers by factorizing their weight matrices into matrix product operators (MPOs), then pruning them. On a speaker identification task, the compressed models kept high performance with far fewer parameters than full-rank transformers.</p>
+                <p class="links"><a href="https://openreview.net/forum?id=ShD8iAAEj3">Read the paper</a> <a href="https://iclr.cc/virtual/2025/33522">ICLR page</a></p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="experience" id="experience" aria-labelledby="experience-h">
+          <h2 id="experience-h">Experience</h2>
+          <ol class="jobs">
+            <li>
+              <p class="when"><time datetime="2026-09">Sep 2026</time> &ndash; Present</p>
+              <div>
+                <h3>Research Assistant</h3>
+                <p class="org">MARS Lab, Purdue University</p>
+                <p>I research vision-language-action models (VLAs) with Prof. Yu She.</p>
+              </div>
+            </li>
+            <li>
+              <p class="when"><time datetime="2026-09">Sep 2026</time> &ndash; Present</p>
+              <div>
+                <h3>Full Stack Developer</h3>
+                <p class="org">Purdue Stack</p>
+                <p>I&rsquo;m working on an employee scheduling system for the Bechtel Innovation and Design Center.</p>
+              </div>
+            </li>
+            <li>
+              <p class="when"><time datetime="2025-08">Aug 2025</time> &ndash; <time datetime="2026-05">May 2026</time></p>
+              <div>
+                <h3>Research Intern</h3>
+                <p class="org">Indiana University Luddy School of Informatics, Computing, and Engineering</p>
+                <p>I cleaned and preprocessed data, then built and trained classification models, including Random Forest and XGBoost.</p>
+              </div>
+            </li>
+            <li>
+              <p class="when"><time datetime="2025-06">Jun 2025</time> &ndash; <time datetime="2025-07">Jul 2025</time></p>
+              <div>
+                <h3>Harvard Undergraduate Ventures Tech Program</h3>
+                <p class="org">Intern at Docubridge</p>
+                <p>I worked with seven other interns to integrate an AI assistant that streamlines financial modeling tasks.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="below">
+    <section class="projects wrap" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+
+      <article class="project">
+        <i class="cloud p1" data-shape="cloud" data-seed="8"></i>
+        <h3>Route 52</h3>
+        <div class="copy">
+          <p>An app for finding cheap groceries. It compares prices across store chains and plans meals around them, for one person or a whole household.</p>
+          <p class="meta">Team project, in progress. Python backend, Supabase.</p>
+          <p class="links"><a href="https://github.com/Lotion-3/Route-52">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Notova</h3>
+        <div class="copy">
+          <p>A Chrome extension that turns your Canvas course materials into flashcards, mind maps, and study guides. You can also ask it questions about your classes, and it answers from the material you&rsquo;ve synced.</p>
+          <p class="meta">JavaScript, React, Gemini API.</p>
+          <p class="links"><a href="https://github.com/venkuzz/notova">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <i class="cloud p3" data-shape="cloud" data-seed="14"></i>
+        <h3>Consortium</h3>
+        <div class="copy">
+          <p>A way for a team to pool the AI tools they already use. A leader splits one goal into tasks, each teammate&rsquo;s AI picks up what it can, and the results come back to the leader for review.</p>
+          <p class="meta">Team project. Python.</p>
+          <p class="links"><a href="https://github.com/venkuzz/consortium">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Lung nodule detection</h3>
+        <div class="copy">
+          <p>A 3D convolutional network that finds lung nodules in CT scans. It reached 93% sensitivity overall, but was significantly worse at catching ground-glass nodules than solid ones. I showed that nodule shape predicts those misses, then changed the training to detect more of them.</p>
+          <p class="meta">ISEF 2026 project. Python, 3D CNNs, 1,000+ nodule volumes from LIDC-IDRI.</p>
+          <p class="links"><a href="https://isef.net/project/tmed067t-bridging-morphology-gaps-in-lung-nodule-detection">Read the abstract</a> <a href="https://github.com/venkuzz/Bridging-Morphology-Gaps-in-Lung-Nodule-Detection">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <i class="cloud p5" data-shape="cloud" data-seed="10"></i>
+        <h3>WatchTower</h3>
+        <div class="copy">
+          <p>Three AI agents that watch live weather and flight data for air traffic controllers. They suggest a response, check it against the evidence, and leave the decision to the controller. I worked on the congestion and validation agents.</p>
+          <p class="meta">Team project. Demo airport: Detroit (DTW).</p>
+          <p class="links"><a href="https://github.com/HarshilGandhi148/WatchTower">Code</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 id="contact-h">Contact</h2>
+        <p class="lede">I&rsquo;m in West Lafayette, Indiana. Say hello on any of these.</p>
+        <p class="links">
+          <a href="https://linkedin.com/in/venkata-sai-gummidi">LinkedIn</a>
+          <a href="https://github.com/venkuzz">GitHub</a>
+          <a href="https://instagram.com/vsasakg">Instagram</a>
+        </p>
+      </div>
+      <img class="ground" src="ground.webp" width="2880" height="1560" loading="lazy" alt="A painted Indiana cornfield at sunset: rows of corn running to the horizon, a red barn with solar panels, silos, wind turbines, and a big tree with a swing.">
+    </section>
+  </div>
+</main>
+</body>
+</html>

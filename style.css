@@ -1,0 +1,174 @@
+@font-face { font-family: "Source Serif"; src: url(fonts/source-serif.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif"; src: url(fonts/source-serif-italic.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+/* Only the ASCII art uses this one: it needs every character to be the same width. */
+@font-face { font-family: "B612 Mono"; src: url(fonts/b612mono-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --high: #1450b8;
+  --mid: #1c57c0;
+  --haze: #cbe0fb;
+  --lavender: #dfd6f5;
+  --peach: #fbdccb;
+  --ground-h: 54.17vw;
+  --ink: #0b2a6b;
+  --cobalt: #1747b5;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--haze);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 "Source Serif", Georgia, serif;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+/* Section backgrounds paint below the canvas; text is lifted above it. */
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.nav, .intro, h2, h3, .lede, .copy, .jobs, .contact .links { position: relative; z-index: 2; }
+main { overflow-x: clip; }
+.sky { background: linear-gradient(var(--high), var(--mid)); color: #fff; }
+.wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
+
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; font-weight: 700; }
+.links a { padding-block: .4rem; }
+
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 4; padding: .5rem 1rem; background: #fff; color: var(--ink); }
+.skip:focus { top: 1rem; }
+
+.nav {
+  position: absolute; inset: 0 0 auto; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem max(1.5rem, (100% - 72rem) / 2); color: #fff;
+}
+.nav nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+.nav a { padding-block: .5rem; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+#motion {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 3;
+  padding: .5rem .9rem; border: 0; border-radius: 4px;
+  background: var(--ink); color: #fff; font: inherit; font-size: .875rem; cursor: pointer;
+}
+#motion:hover { background: var(--cobalt); }
+#motion:focus-visible { outline-color: #fff; box-shadow: 0 0 0 7px var(--ink); }
+
+h1, h2, h3 { font-weight: 600; }
+h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.02em; }
+h3 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; }
+.lede { margin-top: 1rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.5; }
+
+/* Hero */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 6rem 7rem; overflow: clip; }
+/* scene.js dims the clouds behind this box, so keep it as narrow as the text. */
+.intro { max-width: 42rem; }
+h1 { font-size: clamp(3.25rem, 8vw, 6.75rem); line-height: .98; letter-spacing: -.025em; }
+.bio { margin-top: 1.5rem; max-width: 36rem; font-size: 1.1875rem; line-height: 1.6; }
+.intro .links { margin-top: 1rem; }
+.skills-h { margin-top: 2rem; font-size: 1.125rem; letter-spacing: 0; line-height: 1.4; }
+.skills { margin: .5rem 0 0; font-size: 1rem; line-height: 1.5; }
+.skills div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding-block: .2rem; }
+.skills dt { font-weight: 700; }
+.skills dd { margin: 0; }
+
+.cloud { position: absolute; display: block; aspect-ratio: 2.1; pointer-events: none; }
+.c1 { width: 58%; left: -16%; top: -5%; }
+.c2 { width: 56%; right: -14%; top: -9%; }
+.c3 { width: 60%; left: 22%; top: 12%; }
+.c4 { width: 60%; right: -24%; top: 30%; }
+.c5 { width: 60%; left: -26%; top: 36%; }
+.c6 { width: 52%; left: -16%; bottom: -9%; }
+.c7 { width: 54%; left: 24%; bottom: -14%; }
+.c8 { width: 52%; right: -14%; bottom: -6%; }
+
+/* scene.js flies these from left to right; "left" is only where each one starts. */
+.bird { position: absolute; display: block; width: 13rem; aspect-ratio: 1.05; pointer-events: none; }
+.b1 { left: 62%; top: 9%; }
+.b2 { left: 50%; top: 15%; width: 10rem; }
+.b3 { left: 46%; top: 3%; width: 9rem; }
+.b4 { left: 20%; top: 5%; }
+.b5 { left: 9%; top: 11%; width: 10rem; }
+.b6 { left: 70%; top: 48%; width: 11rem; }
+
+/* Falling through the clouds: blue turns pale across Publications and Experience.
+   Its text is dark, so the sky must already be light (--lead down) where the text starts. */
+.deck { --lead: 24rem; position: relative; padding: var(--lead) 0 9rem; background: linear-gradient(var(--mid), #6fa4ef calc(var(--lead) - 1rem), #a3c7f6 65%, var(--haze)); }
+.d1 { width: 60%; left: -16%; top: -4%; }
+.d2 { width: 60%; right: -14%; top: 1%; }
+.d3 { width: 60%; left: 20%; top: 10%; }
+.d4 { width: 60%; right: -24%; top: 20%; }
+.d5 { width: 60%; left: -30%; top: 25%; }
+.d6 { width: 60%; left: 34%; top: 33%; }
+.d7 { width: 60%; right: -20%; top: 43%; }
+.d8 { width: 60%; left: -20%; top: 47%; }
+.d9 { width: 60%; left: 22%; top: 57%; }
+.d10 { width: 60%; right: -22%; top: 65%; }
+.d11 { width: 60%; left: -26%; top: 70%; }
+.d12 { width: 60%; left: 36%; top: 79%; }
+
+/* The sky turns from day to sunset and is fully peach where the painting starts. */
+.below { background: linear-gradient(var(--haze), var(--lavender) calc((100% - var(--ground-h)) * .55), var(--peach) calc(100% - var(--ground-h))); }
+.project { position: relative; }
+.p1, .p3, .p5 { width: 21rem; right: -9rem; top: 0; }
+.p3 { right: -3rem; }
+
+/* Publications and Experience */
+.experience { margin-top: 5rem; }
+/* scene.js dims the clouds behind this box, so keep it as narrow as the text. */
+.on-sky { max-width: 53rem; }
+.jobs { margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.jobs li { display: grid; grid-template-columns: 13rem 1fr; gap: .25rem 2rem; padding-block: 1.5rem; }
+.jobs .when { line-height: 1.875rem; }
+.jobs .org { font-weight: 700; }
+.jobs div p { max-width: 38rem; margin-top: .35rem; }
+
+/* Projects */
+.projects { padding-block: 3rem 6rem; }
+.project { display: grid; grid-template-columns: 13rem 1fr; gap: .5rem 2rem; padding-block: 1.75rem; }
+.projects h2 { margin-bottom: 1.5rem; }
+.copy p { margin-top: .75rem; max-width: 38rem; }
+.copy p:first-child { margin-top: .1rem; }
+.copy .meta { font-size: 1rem; color: var(--cobalt); }
+
+/* Contact */
+.contact { padding-top: 4rem; }
+.contact .links { margin-top: 1rem; font-size: 1.25rem; }
+/* The top of the painting is --peach, so it can slide up behind the text. */
+.ground { display: block; width: 100%; height: auto; margin-top: -11rem; mask-image: linear-gradient(transparent, #000 7%); }
+
+@media (max-width: 48rem) {
+  :root { --ground-h: 30rem; }
+  .project .cloud { width: 14rem; right: -7rem; top: -2.5rem; }
+  .hero { padding-block: 9rem 11rem; }
+  h1 { font-size: clamp(3rem, 15vw, 5rem); }
+  .bio { font-size: 1.0625rem; }
+  .skills div { grid-template-columns: 1fr; gap: 0; padding-block: .35rem; }
+  .nav nav { flex-wrap: wrap; gap: 0 .8rem; font-size: .9375rem; }
+  #motion { padding: .4rem .7rem; font-size: .75rem; }
+  .c1 { width: 105%; left: -50%; top: 0; }
+  .c2 { width: 100%; right: -45%; top: 1%; }
+  .c3 { width: 110%; left: 10%; top: 17%; }
+  .c4 { width: 110%; right: -40%; top: 48%; }
+  .c5 { width: 110%; left: -50%; top: 33%; }
+  .c6 { width: 100%; left: -40%; bottom: 2%; }
+  .c7 { width: 105%; left: 30%; bottom: 5%; }
+  .c8 { width: 105%; right: -20%; bottom: -5%; }
+  .bird { width: 7.5rem; }
+  .b1 { top: 5.5rem; }
+  .b2 { top: 8rem; left: 25%; width: 6rem; }
+  .b3 { top: 4rem; left: 15%; width: 5.5rem; }
+  .jobs li { grid-template-columns: 1fr; }
+  .project { grid-template-columns: 1fr; }
+  .deck { --lead: 20rem; padding-bottom: 5rem; }
+  .deck .cloud { width: 105%; }
+  .contact { padding-bottom: 0; }
+  .ground { height: var(--ground-h); margin-top: -1rem; object-fit: cover; object-position: 62% 100%; }
+}
